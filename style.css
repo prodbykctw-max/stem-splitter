@@ -4,6 +4,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 Georg
 main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 40px)}
 h1{font-size:34px;margin:0 0 4px;letter-spacing:-.5px;transform:rotate(-.6deg)}
 h2{font-size:18px;margin:0 0 6px}
+.by{margin:0 0 14px;font-style:italic;transform:rotate(-.6deg)}
 .sub{margin:0 0 20px}
 .drop{display:block;border:2.5px solid var(--ink);border-radius:14px 9px 16px 8px;padding:34px 14px;text-align:center;cursor:pointer;background:#faf7f0}
 .drop.has{background:#efe3c6}

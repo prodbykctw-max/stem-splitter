@@ -1,7 +1,7 @@
 {
-  "name": "Stem Splitter",
-  "short_name": "Stems",
-  "description": "Split a song into vocals and instrumental with Gabox Mel-Band Roformer FV4.",
+  "name": "Stem Splitter by KCTW",
+  "short_name": "Stem Splitter",
+  "description": "Split a song into vocals and instrumental.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
