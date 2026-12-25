@@ -1,7 +1,7 @@
-"""Stem Splitter backend: Gabox Mel-Band Roformer FV4 behind a Gradio API.
+"""Stem Splitter by KCTW: backend API.
 
 Endpoint: /split  (audio file, overlap, format) -> (vocals file, instrumental file)
-Runs on whatever the Space gives it: CPU on the free tier, GPU if you switch the hardware.
+Runs on whatever hardware the server gives it.
 """
 import os
 import shutil
@@ -12,7 +12,7 @@ from audio_separator.separator import Separator
 
 MODEL_FILE = "mel_band_roformer_vocals_fv4_gabox.ckpt"
 MODEL_DIR = "/tmp/stem-models"
-MAX_OVERLAP = 16  # the reel recommends 8-16
+MAX_OVERLAP = 16
 _cache = {}
 
 
@@ -48,12 +48,12 @@ def split(audio_path, overlap=8, fmt="WAV"):
     vocals = next((p for p in paths if "(Vocals)" in p), None)
     inst = next((p for p in paths if "(Instrumental)" in p), None)
     if not vocals or not inst:
-        raise gr.Error("The model did not return both stems.")
+        raise gr.Error("Both stems did not come back.")
     return vocals, inst
 
 
-with gr.Blocks(title="Stem Splitter") as demo:
-    gr.Markdown("# Stem Splitter\nGabox Mel-Band Roformer FV4. Overlap 8 by default.")
+with gr.Blocks(title="Stem Splitter by KCTW") as demo:
+    gr.Markdown("# Stem Splitter\nby KCTW")
     a = gr.Audio(type="filepath", label="Song")
     o = gr.Slider(2, MAX_OVERLAP, value=8, step=1, label="Overlap")
     f = gr.Dropdown(["WAV", "FLAC", "MP3"], value="WAV", label="Format")
