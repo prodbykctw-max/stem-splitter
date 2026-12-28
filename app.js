@@ -29,7 +29,7 @@
 
   async function run() {
     const base = backendEl.value.trim().replace(/\/+$/, "");
-    if (!base || base.includes("REPLACE_ME")) { say("Set the backend address under Backend.", true); return; }
+    if (!base || base.includes("REPLACE_ME")) { say("Splitting isn't available yet. Check back soon.", true); return; }
     const overlap = parseInt($("overlap").value, 10);
     if (!(overlap >= 2 && overlap <= 16)) { say("Overlap must be 2 to 16.", true); return; }
     const fmt = $("fmt").value;
