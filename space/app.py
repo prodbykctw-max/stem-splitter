@@ -4,8 +4,15 @@ Endpoint: /split  (audio file, overlap, format) -> (vocals file, instrumental fi
 Runs on whatever hardware the server gives it.
 """
 import os
-import shutil
 import tempfile
+
+# On Hugging Face ZeroGPU, `spaces` must load before torch and lends a GPU to each split.
+try:
+    import spaces
+    on_gpu = spaces.GPU(duration=110)
+except ImportError:
+    def on_gpu(fn):
+        return fn
 
 import gradio as gr
 from audio_separator.separator import Separator
@@ -13,7 +20,6 @@ from audio_separator.separator import Separator
 MODEL_FILE = "mel_band_roformer_vocals_fv4_gabox.ckpt"
 MODEL_DIR = "/tmp/stem-models"
 MAX_OVERLAP = 16
-_cache = {}
 
 
 def _separator(overlap, fmt, out_dir):
@@ -33,6 +39,7 @@ def _separator(overlap, fmt, out_dir):
     return sep
 
 
+@on_gpu
 def split(audio_path, overlap=8, fmt="WAV"):
     if not audio_path:
         raise gr.Error("Add a song first.")
@@ -51,6 +58,11 @@ def split(audio_path, overlap=8, fmt="WAV"):
         raise gr.Error("Both stems did not come back.")
     return vocals, inst
 
+
+# Fetch the model at start-up, so downloading it never uses up GPU time.
+if os.environ.get("SPACE_ID"):
+    os.makedirs(MODEL_DIR, exist_ok=True)
+    _separator(8, "WAV", tempfile.gettempdir())
 
 with gr.Blocks(title="Stem Splitter by KCTW") as demo:
     gr.Markdown("# Stem Splitter\nby KCTW")
